@@ -409,9 +409,9 @@
                               <VisualBasicValue x:TypeArguments="x:Boolean" DisplayName="Visual basic value" ExpressionText="ProductFailed" />
                             </Transition.Condition>
                             <Transition.To>
-                              <State x:Name="__ReferenceID1" DisplayName="Finish Run" sap:VirtualizedContainerService.HintSize="694.4,903.2" sap2010:WorkflowViewState.IdRef="State_6" IsFinal="True">
+                              <State x:Name="__ReferenceID1" DisplayName="Finish Run" sap:VirtualizedContainerService.HintSize="694.4,1292.8" sap2010:WorkflowViewState.IdRef="State_6" IsFinal="True">
                                 <State.Entry>
-                                  <Sequence sap:VirtualizedContainerService.HintSize="649.6,789.6" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                                  <Sequence sap:VirtualizedContainerService.HintSize="649.6,1179.2" sap2010:WorkflowViewState.IdRef="Sequence_11">
                                     <sap:WorkflowViewStateService.ViewState>
                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -425,8 +425,7 @@
                                         <InArgument x:TypeArguments="x:String">[If(StockFileFailed, FailCode, If(ProductFailed, "ProductFailed", If(LowProducts.Rows.Count = 0, "NoLowProducts", "Completed")))]</InArgument>
                                       </Assign.Value>
                                     </Assign>
-                                    <ui:LogMessage DisplayName="Log Run Finished" sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Reorder run finished: &quot; &amp; RunResult &amp; &quot; (products read: &quot; &amp; ProductsRead.ToString() &amp; &quot;)&quot;]" />
-                                    <If Condition="[Not StockFileFailed AndAlso Not ProductFailed AndAlso LowProducts.Rows.Count &gt; 0]" DisplayName="Check Results To Write" sap:VirtualizedContainerService.HintSize="616,380.8" sap2010:WorkflowViewState.IdRef="If_3">
+                                    <If Condition="[Not StockFileFailed AndAlso Not ProductFailed AndAlso LowProducts.Rows.Count &gt; 0]" DisplayName="Check Results To Write" sap:VirtualizedContainerService.HintSize="616,389.6" sap2010:WorkflowViewState.IdRef="If_3">
                                       <If.Then>
                                         <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,227.2" sap2010:WorkflowViewState.IdRef="Sequence_12">
                                           <sap:WorkflowViewStateService.ViewState>
@@ -438,6 +437,23 @@
                                             <ui:InvokeWorkflowFile.Arguments>
                                               <InArgument x:TypeArguments="x:String" x:Key="in_TemplateFilePath">[TemplateFilePath]</InArgument>
                                               <InArgument x:TypeArguments="x:String" x:Key="in_OutputFilePath">[OutputFilePath]</InArgument>
+                                              <InArgument x:TypeArguments="sd:DataTable" x:Key="in_LowProducts">[LowProducts]</InArgument>
+                                            </ui:InvokeWorkflowFile.Arguments>
+                                          </ui:InvokeWorkflowFile>
+                                        </Sequence>
+                                      </If.Then>
+                                    </If>
+                                    <ui:LogMessage DisplayName="Log Run Finished" sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Reorder run finished: &quot; &amp; RunResult &amp; &quot; (products read: &quot; &amp; ProductsRead.ToString() &amp; &quot;)&quot;]" />
+                                    <If Condition="[Not StockFileFailed AndAlso Not ProductFailed]" DisplayName="Check Run Can Summarize" sap:VirtualizedContainerService.HintSize="616,380.8" sap2010:WorkflowViewState.IdRef="If_4">
+                                      <If.Then>
+                                        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,227.2" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Log Reorder Summary" sap:VirtualizedContainerService.HintSize="416,167.2" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="Log_RunSummary.xaml">
+                                            <ui:InvokeWorkflowFile.Arguments>
                                               <InArgument x:TypeArguments="sd:DataTable" x:Key="in_LowProducts">[LowProducts]</InArgument>
                                             </ui:InvokeWorkflowFile.Arguments>
                                           </ui:InvokeWorkflowFile>
