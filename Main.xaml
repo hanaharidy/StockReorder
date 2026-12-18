@@ -92,7 +92,7 @@
       <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="798,683.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="656.4000000000001,683.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="FailCode" />
       <Variable x:TypeArguments="x:Boolean" Name="StockFileFailed" />
@@ -115,13 +115,18 @@
       <Variable x:TypeArguments="x:Decimal" Name="OrderQty" />
       <Variable x:TypeArguments="x:Decimal" Name="OrderCost" />
       <Variable x:TypeArguments="x:String" Name="RunResult" />
+      <Variable x:TypeArguments="x:String" Name="TemplateFilePath">
+        <Variable.Default>
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;Data\Templates\ReorderListTemplate.xlsx&quot;" />
+        </Variable.Default>
+      </Variable>
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <StateMachine InitialState="{x:Reference __ReferenceID3}" DisplayName="Reorder Run State Machine" sap:VirtualizedContainerService.HintSize="662.4000000000001,730.4" sap2010:WorkflowViewState.IdRef="StateMachine_1">
+    <StateMachine InitialState="{x:Reference __ReferenceID3}" DisplayName="Reorder Run State Machine" sap:VirtualizedContainerService.HintSize="633.6,660" sap2010:WorkflowViewState.IdRef="StateMachine_1">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -404,9 +409,9 @@
                               <VisualBasicValue x:TypeArguments="x:Boolean" DisplayName="Visual basic value" ExpressionText="ProductFailed" />
                             </Transition.Condition>
                             <Transition.To>
-                              <State x:Name="__ReferenceID1" DisplayName="Finish Run" sap:VirtualizedContainerService.HintSize="694.4,513.6" sap2010:WorkflowViewState.IdRef="State_6" IsFinal="True">
+                              <State x:Name="__ReferenceID1" DisplayName="Finish Run" sap:VirtualizedContainerService.HintSize="694.4,903.2" sap2010:WorkflowViewState.IdRef="State_6" IsFinal="True">
                                 <State.Entry>
-                                  <Sequence sap:VirtualizedContainerService.HintSize="649.6,400" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                                  <Sequence sap:VirtualizedContainerService.HintSize="649.6,789.6" sap2010:WorkflowViewState.IdRef="Sequence_11">
                                     <sap:WorkflowViewStateService.ViewState>
                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -420,13 +425,32 @@
                                         <InArgument x:TypeArguments="x:String">[If(StockFileFailed, FailCode, If(ProductFailed, "ProductFailed", If(LowProducts.Rows.Count = 0, "NoLowProducts", "Completed")))]</InArgument>
                                       </Assign.Value>
                                     </Assign>
-                                    <ui:LogMessage DisplayName="Log Run Finished" sap:VirtualizedContainerService.HintSize="616,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Reorder run finished: &quot; &amp; RunResult &amp; &quot; (products read: &quot; &amp; ProductsRead.ToString() &amp; &quot;)&quot;]" />
+                                    <ui:LogMessage DisplayName="Log Run Finished" sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Reorder run finished: &quot; &amp; RunResult &amp; &quot; (products read: &quot; &amp; ProductsRead.ToString() &amp; &quot;)&quot;]" />
+                                    <If Condition="[Not StockFileFailed AndAlso Not ProductFailed AndAlso LowProducts.Rows.Count &gt; 0]" DisplayName="Check Results To Write" sap:VirtualizedContainerService.HintSize="616,380.8" sap2010:WorkflowViewState.IdRef="If_3">
+                                      <If.Then>
+                                        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,227.2" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Write Reorder List File" sap:VirtualizedContainerService.HintSize="416,167.2" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="Write_ReorderList.xaml">
+                                            <ui:InvokeWorkflowFile.Arguments>
+                                              <InArgument x:TypeArguments="x:String" x:Key="in_TemplateFilePath">[TemplateFilePath]</InArgument>
+                                              <InArgument x:TypeArguments="x:String" x:Key="in_OutputFilePath">[OutputFilePath]</InArgument>
+                                              <InArgument x:TypeArguments="sd:DataTable" x:Key="in_LowProducts">[LowProducts]</InArgument>
+                                            </ui:InvokeWorkflowFile.Arguments>
+                                          </ui:InvokeWorkflowFile>
+                                        </Sequence>
+                                      </If.Then>
+                                    </If>
                                   </Sequence>
                                 </State.Entry>
                                 <sap:WorkflowViewStateService.ViewState>
                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                     <av:Point x:Key="ShapeLocation">235,520</av:Point>
                                     <av:Size x:Key="ShapeSize">149.6,60</av:Size>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
                                   </scg:Dictionary>
                                 </sap:WorkflowViewStateService.ViewState>
                               </State>
