@@ -1,0 +1,6 @@
+{
+  "Name": "StockReorder",
+  "ProjectType": "Process",
+  "Description": "Reads Stock.xlsx, finds low products, works out order quantity, cost and status, and writes ReorderList.xlsx. Built as a State Machine.",
+  "MainFile": "Main.xaml"
+}
