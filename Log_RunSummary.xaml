@@ -1,6 +1,6 @@
 <Activity mc:Ignorable="sap sap2010" x:Class="Log_RunSummary" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
-    <x:Property Name="in_LowProducts" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="in_dt_LowProducts" Type="InArgument(sd:DataTable)" />
   </x:Members>
   <VisualBasic.Settings>
     <x:Null />
@@ -98,7 +98,7 @@
       <AssemblyReference>System.Linq.Queryable</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Log Run Summary" sap:VirtualizedContainerService.HintSize="662.4000000000001,571.6566666666666" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Log Run Summary" sap:VirtualizedContainerService.HintSize="1160.4,537.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Int32" Name="NeedsApprovalCount" />
       <Variable x:TypeArguments="x:Decimal" Name="OrderedTotal" />
@@ -113,7 +113,7 @@
         <OutArgument x:TypeArguments="x:Decimal">[OrderedTotal]</OutArgument>
       </Assign.To>
       <Assign.Value>
-        <InArgument x:TypeArguments="x:Decimal">[in_LowProducts.AsEnumerable().Where(Function(r) r("Status").ToString() = "Ordered").Sum(Function(r) CDec(r("Cost")))]</InArgument>
+        <InArgument x:TypeArguments="x:Decimal">[in_dt_LowProducts.AsEnumerable().Where(Function(r) r("Status").ToString() = "Ordered").Sum(Function(r) CDec(r("Cost")))]</InArgument>
       </Assign.Value>
     </Assign>
     <Assign DisplayName="Count Needs Approval With LINQ" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_2">
@@ -121,9 +121,9 @@
         <OutArgument x:TypeArguments="x:Int32">[NeedsApprovalCount]</OutArgument>
       </Assign.To>
       <Assign.Value>
-        <InArgument x:TypeArguments="x:Int32">[in_LowProducts.AsEnumerable().Count(Function(r) r("Status").ToString() = "Needs approval")]</InArgument>
+        <InArgument x:TypeArguments="x:Int32">[in_dt_LowProducts.AsEnumerable().Count(Function(r) r("Status").ToString() = "Needs approval")]</InArgument>
       </Assign.Value>
     </Assign>
-    <ui:LogMessage DisplayName="Log Summary Line" sap:VirtualizedContainerService.HintSize="449.6,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[in_LowProducts.Rows.Count.ToString() &amp; &quot; low products &quot; &amp; ChrW(183) &amp; &quot; Ordered total &quot; &amp; String.Format(System.Globalization.CultureInfo.InvariantCulture, &quot;{0:N2}&quot;, OrderedTotal) &amp; &quot; EGP &quot; &amp; ChrW(183) &amp; &quot; &quot; &amp; NeedsApprovalCount.ToString() &amp; &quot; need approval&quot;]" />
+    <ui:LogMessage DisplayName="Log Summary Line" sap:VirtualizedContainerService.HintSize="449.6,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[in_dt_LowProducts.Rows.Count.ToString() &amp; &quot; low products &quot; &amp; ChrW(183) &amp; &quot; Ordered total &quot; &amp; String.Format(System.Globalization.CultureInfo.InvariantCulture, &quot;{0:N2}&quot;, OrderedTotal) &amp; &quot; EGP &quot; &amp; ChrW(183) &amp; &quot; &quot; &amp; NeedsApprovalCount.ToString() &amp; &quot; need approval&quot;]" />
   </Sequence>
 </Activity>

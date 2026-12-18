@@ -2,7 +2,7 @@
   <x:Members>
     <x:Property Name="in_TemplateFilePath" Type="InArgument(x:String)" />
     <x:Property Name="in_OutputFilePath" Type="InArgument(x:String)" />
-    <x:Property Name="in_LowProducts" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="in_dt_LowProducts" Type="InArgument(sd:DataTable)" />
   </x:Members>
   <VisualBasic.Settings>
     <x:Null />
@@ -107,7 +107,7 @@
       <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Write Reorder List" sap:VirtualizedContainerService.HintSize="656.4000000000001,625.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Write Reorder List" sap:VirtualizedContainerService.HintSize="1160.4,625.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -129,6 +129,6 @@
         <Literal x:TypeArguments="x:Boolean" Value="True" />
       </InArgument>
     </InvokeMethod>
-    <ui:WriteRange DataTable="[in_LowProducts]" DisplayName="Write Reorder Rows" sap:VirtualizedContainerService.HintSize="449.6,269.6" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="ReorderList" StartingCell="A1" WorkbookPathResource="[LocalResource.FromPath(in_OutputFilePath)]" />
+    <ui:WriteRange DataTable="[in_dt_LowProducts]" DisplayName="Write Reorder Rows" sap:VirtualizedContainerService.HintSize="449.6,269.6" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="ReorderList" StartingCell="A1" WorkbookPathResource="[LocalResource.FromPath(in_OutputFilePath)]" />
   </Sequence>
 </Activity>
