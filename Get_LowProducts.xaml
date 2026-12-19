@@ -118,11 +118,7 @@
   <Sequence DisplayName="Get_LowProducts" sap:VirtualizedContainerService.HintSize="1160.4,4019.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="sd:DataTable" Name="dt_StockTable" />
-      <Variable x:TypeArguments="x:String" Name="StockSheetName">
-        <Variable.Default>
-          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;Stock&quot;" />
-        </Variable.Default>
-      </Variable>
+      <Variable x:TypeArguments="x:String" Default="[&quot;Stock&quot;]" Name="StockSheetName" />
       <Variable x:TypeArguments="s:String[]" Default="[New String() {&quot;SKU&quot;, &quot;Qty&quot;, &quot;ReorderLevel&quot;, &quot;UnitCost&quot;}]" Name="RequiredColumns" />
       <Variable x:TypeArguments="s:String[]" Default="[New String() {&quot;Qty&quot;, &quot;ReorderLevel&quot;, &quot;UnitCost&quot;}]" Name="NumericColumns" />
       <Variable x:TypeArguments="x:String" Name="MissingColumns" />
@@ -286,7 +282,7 @@
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <ui:LogMessage DisplayName="Log Stock File Unreadable Error" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Error" Message="[&quot;Stock file could not be read: &quot; &amp; in_StockFilePath]" />
+                    <ui:LogMessage DisplayName="Log Stock File Unreadable Error" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Error" Message="[&quot;Stock file could not be read: &quot; &amp; in_StockFilePath &amp; &quot; (&quot; &amp; ReadError.GetType().Name &amp; &quot;)&quot;]" />
                     <Assign DisplayName="Flag Unreadable Failed" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="Assign_6">
                       <Assign.To>
                         <OutArgument x:TypeArguments="x:Boolean">[out_StockFileFailed]</OutArgument>

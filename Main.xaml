@@ -98,16 +98,8 @@
       <Variable x:TypeArguments="x:Boolean" Name="StockFileFailed" />
       <Variable x:TypeArguments="x:Int32" Name="ProductsRead" />
       <Variable x:TypeArguments="sd:DataTable" Name="dt_LowProducts" />
-      <Variable x:TypeArguments="x:String" Name="OutputFilePath">
-        <Variable.Default>
-          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;Data\Output\ReorderList.xlsx&quot;" />
-        </Variable.Default>
-      </Variable>
-      <Variable x:TypeArguments="x:String" Name="StockFilePath">
-        <Variable.Default>
-          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;Data\Stock.xlsx&quot;" />
-        </Variable.Default>
-      </Variable>
+      <Variable x:TypeArguments="x:String" Default="[&quot;Data\Output\ReorderList.xlsx&quot;]" Name="OutputFilePath" />
+      <Variable x:TypeArguments="x:String" Default="[&quot;Data\Stock.xlsx&quot;]" Name="StockFilePath" />
       <Variable x:TypeArguments="x:Int32" Name="ProductIndex" />
       <Variable x:TypeArguments="sd:DataRow" Name="CurrentRow" />
       <Variable x:TypeArguments="x:Boolean" Name="ProductFailed" />
@@ -115,18 +107,14 @@
       <Variable x:TypeArguments="x:Decimal" Name="OrderQty" />
       <Variable x:TypeArguments="x:Decimal" Name="OrderCost" />
       <Variable x:TypeArguments="x:String" Name="RunResult" />
-      <Variable x:TypeArguments="x:String" Name="TemplateFilePath">
-        <Variable.Default>
-          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;Data\Templates\ReorderListTemplate.xlsx&quot;" />
-        </Variable.Default>
-      </Variable>
+      <Variable x:TypeArguments="x:String" Default="[&quot;Data\Templates\ReorderListTemplate.xlsx&quot;]" Name="TemplateFilePath" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <StateMachine InitialState="{x:Reference __ReferenceID3}" DisplayName="Reorder Run State Machine" sap:VirtualizedContainerService.HintSize="633.6,660" sap2010:WorkflowViewState.IdRef="StateMachine_1">
+    <StateMachine InitialState="{x:Reference __ReferenceID3}" DisplayName="Reorder Run State Machine" sap:VirtualizedContainerService.HintSize="1166.4,572" sap2010:WorkflowViewState.IdRef="StateMachine_1">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -137,9 +125,9 @@
           <av:PointCollection x:Key="ConnectorLocation">309.8,84.6 309.8,114.6 301.4,114.6 301.4,140</av:PointCollection>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
-      <State x:Name="__ReferenceID3" DisplayName="Find Low Products" sap:VirtualizedContainerService.HintSize="694.4,1790.4" sap2010:WorkflowViewState.IdRef="State_1">
+      <State x:Name="__ReferenceID3" DisplayName="Find Low Products" sap:VirtualizedContainerService.HintSize="694.4,1692.8" sap2010:WorkflowViewState.IdRef="State_1">
         <State.Entry>
-          <Sequence sap:VirtualizedContainerService.HintSize="649.6,1372.8" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence sap:VirtualizedContainerService.HintSize="649.6,1275.2" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -155,7 +143,7 @@
                 <InArgument x:TypeArguments="x:String" x:Key="in_StockFilePath">[StockFilePath]</InArgument>
               </ui:InvokeWorkflowFile.Arguments>
             </ui:InvokeWorkflowFile>
-            <If Condition="[Not StockFileFailed]" DisplayName="Check Stock File Read" sap:VirtualizedContainerService.HintSize="616,962.4" sap2010:WorkflowViewState.IdRef="If_2">
+            <If Condition="[Not StockFileFailed]" DisplayName="Check Stock File Read" sap:VirtualizedContainerService.HintSize="616,864.8" sap2010:WorkflowViewState.IdRef="If_2">
               <If.Then>
                 <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,711.2" sap2010:WorkflowViewState.IdRef="Sequence_9">
                   <sap:WorkflowViewStateService.ViewState>
@@ -168,15 +156,6 @@
                   <ui:AddDataColumn x:TypeArguments="x:String" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" ColumnName="Status" DataTable="[dt_LowProducts]" DisplayName="Add Status Column" sap:VirtualizedContainerService.HintSize="416,211.2" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_4" />
                 </Sequence>
               </If.Then>
-              <If.Else>
-                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,89.6" sap2010:WorkflowViewState.IdRef="Sequence_10">
-                  <sap:WorkflowViewStateService.ViewState>
-                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                    </scg:Dictionary>
-                  </sap:WorkflowViewStateService.ViewState>
-                </Sequence>
-              </If.Else>
             </If>
           </Sequence>
         </State.Entry>
@@ -196,9 +175,7 @@
                 <x:Int32 x:Key="DestConnectionPointIndex">38</x:Int32>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <Transition.Condition>
-              <VisualBasicValue x:TypeArguments="x:Boolean" DisplayName="Visual basic value" ExpressionText="Not StockFileFailed AndAlso dt_LowProducts.Rows.Count &gt; 0" />
-            </Transition.Condition>
+            <Transition.Condition>[Not StockFileFailed AndAlso dt_LowProducts.Rows.Count &gt; 0]</Transition.Condition>
             <Transition.To>
               <State x:Name="__ReferenceID0" DisplayName="Pick Next Low Product" sap:VirtualizedContainerService.HintSize="149.6,60" sap2010:WorkflowViewState.IdRef="State_2">
                 <State.Entry>
@@ -227,11 +204,9 @@
                         <x:Int32 x:Key="DestConnectionPointIndex">38</x:Int32>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <Transition.Condition>
-                      <VisualBasicValue x:TypeArguments="x:Boolean" DisplayName="Visual basic value" ExpressionText="CurrentRow IsNot Nothing" />
-                    </Transition.Condition>
+                    <Transition.Condition>[CurrentRow IsNot Nothing]</Transition.Condition>
                     <Transition.To>
-                      <State x:Name="__ReferenceID2" DisplayName="Handle Low Product" sap:VirtualizedContainerService.HintSize="149.6,60" sap2010:WorkflowViewState.IdRef="State_5">
+                      <State x:Name="__ReferenceID2" DisplayName="Handle Low Product" sap:VirtualizedContainerService.HintSize="694.4,1997.6" sap2010:WorkflowViewState.IdRef="State_5">
                         <State.Entry>
                           <Sequence sap:VirtualizedContainerService.HintSize="649.6,1607.2" sap2010:WorkflowViewState.IdRef="Sequence_3">
                             <sap:WorkflowViewStateService.ViewState>
@@ -282,7 +257,7 @@
                             <TryCatch DisplayName="Decide Order For Current Product" sap:VirtualizedContainerService.HintSize="616,857.6" sap2010:WorkflowViewState.IdRef="TryCatch_1">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                   <x:Boolean x:Key="IsPinned">False</x:Boolean>
                                 </scg:Dictionary>
                               </sap:WorkflowViewStateService.ViewState>
@@ -290,7 +265,7 @@
                                 <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="449.6,227.2" sap2010:WorkflowViewState.IdRef="Sequence_4">
                                   <sap:WorkflowViewStateService.ViewState>
                                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                       <x:Boolean x:Key="IsPinned">False</x:Boolean>
                                     </scg:Dictionary>
                                   </sap:WorkflowViewStateService.ViewState>
@@ -326,7 +301,7 @@
                                           <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
                                         </Assign.Value>
                                       </Assign>
-                                      <ui:LogMessage DisplayName="Log Product Failed Error" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Error" Message="[&quot;Could not decide the reorder for SKU &quot; &amp; CurrentRow(&quot;SKU&quot;).ToString()]" />
+                                      <ui:LogMessage DisplayName="Log Product Failed Error" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Error" Message="[&quot;Could not decide the reorder for SKU &quot; &amp; CurrentRow(&quot;SKU&quot;).ToString() &amp; &quot; (&quot; &amp; DecideError.GetType().Name &amp; &quot;)&quot;]" />
                                     </Sequence>
                                   </ActivityAction>
                                 </Catch>
@@ -335,7 +310,8 @@
                                 <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="449.6,89.6" sap2010:WorkflowViewState.IdRef="Sequence_6">
                                   <sap:WorkflowViewStateService.ViewState>
                                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
                                     </scg:Dictionary>
                                   </sap:WorkflowViewStateService.ViewState>
                                 </Sequence>
@@ -408,9 +384,7 @@
                                 <x:Int32 x:Key="DestConnectionPointIndex">38</x:Int32>
                               </scg:Dictionary>
                             </sap:WorkflowViewStateService.ViewState>
-                            <Transition.Condition>
-                              <VisualBasicValue x:TypeArguments="x:Boolean" DisplayName="Visual basic value" ExpressionText="ProductFailed" />
-                            </Transition.Condition>
+                            <Transition.Condition>[ProductFailed]</Transition.Condition>
                             <Transition.To>
                               <State x:Name="__ReferenceID1" DisplayName="Finish Run" sap:VirtualizedContainerService.HintSize="149.6,60" sap2010:WorkflowViewState.IdRef="State_6" IsFinal="True">
                                 <State.Entry>
@@ -486,9 +460,7 @@
                             <Transition.To>
                               <x:Reference>__ReferenceID0</x:Reference>
                             </Transition.To>
-                            <Transition.Condition>
-                              <VisualBasicValue x:TypeArguments="x:Boolean" DisplayName="Visual basic value" ExpressionText="Not ProductFailed" />
-                            </Transition.Condition>
+                            <Transition.Condition>[Not ProductFailed]</Transition.Condition>
                           </Transition>
                         </State.Transitions>
                       </State>
@@ -505,9 +477,7 @@
                     <Transition.To>
                       <x:Reference>__ReferenceID1</x:Reference>
                     </Transition.To>
-                    <Transition.Condition>
-                      <VisualBasicValue x:TypeArguments="x:Boolean" DisplayName="Visual basic value" ExpressionText="CurrentRow Is Nothing" />
-                    </Transition.Condition>
+                    <Transition.Condition>[CurrentRow Is Nothing]</Transition.Condition>
                   </Transition>
                 </State.Transitions>
               </State>
@@ -524,9 +494,7 @@
             <Transition.To>
               <x:Reference>__ReferenceID1</x:Reference>
             </Transition.To>
-            <Transition.Condition>
-              <VisualBasicValue x:TypeArguments="x:Boolean" DisplayName="Visual basic value" ExpressionText="StockFileFailed" />
-            </Transition.Condition>
+            <Transition.Condition>[StockFileFailed]</Transition.Condition>
           </Transition>
           <Transition DisplayName="No Low Products" sap2010:WorkflowViewState.IdRef="Transition_5">
             <sap:WorkflowViewStateService.ViewState>
@@ -539,9 +507,7 @@
             <Transition.To>
               <x:Reference>__ReferenceID1</x:Reference>
             </Transition.To>
-            <Transition.Condition>
-              <VisualBasicValue x:TypeArguments="x:Boolean" DisplayName="Visual basic value" ExpressionText="Not StockFileFailed AndAlso dt_LowProducts.Rows.Count = 0" />
-            </Transition.Condition>
+            <Transition.Condition>[Not StockFileFailed AndAlso dt_LowProducts.Rows.Count = 0]</Transition.Condition>
           </Transition>
         </State.Transitions>
       </State>

@@ -88,18 +88,10 @@
       <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Decide_ReorderStatus" sap:VirtualizedContainerService.HintSize="954,906.4" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Decide_ReorderStatus" sap:VirtualizedContainerService.HintSize="1160.4,873.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
-      <Variable x:TypeArguments="x:String" Name="StatusNeedsApproval">
-        <Variable.Default>
-          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;Needs approval&quot;" />
-        </Variable.Default>
-      </Variable>
-      <Variable x:TypeArguments="x:String" Name="StatusOrdered">
-        <Variable.Default>
-          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;Ordered&quot;" />
-        </Variable.Default>
-      </Variable>
+      <Variable x:TypeArguments="x:String" Default="[&quot;Needs approval&quot;]" Name="StatusNeedsApproval" />
+      <Variable x:TypeArguments="x:String" Default="[&quot;Ordered&quot;]" Name="StatusOrdered" />
       <Variable x:TypeArguments="x:Decimal" Name="ApprovalLimit">
         <Variable.Default>
           <VisualBasicValue x:TypeArguments="x:Decimal" ExpressionText="10000D" />
@@ -111,7 +103,7 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <If Condition="[in_Qty &gt; in_ReorderLevel OrElse in_Qty &lt; 0 OrElse in_ReorderLevel &lt; 0 OrElse in_UnitCost &lt; 0]" DisplayName="Check Product Is Low And Valid" sap:VirtualizedContainerService.HintSize="451.2,368.8" sap2010:WorkflowViewState.IdRef="If_1">
+    <If Condition="[in_Qty &gt; in_ReorderLevel OrElse in_Qty &lt; 0 OrElse in_ReorderLevel &lt; 0 OrElse in_UnitCost &lt; 0]" DisplayName="Check Product Is Low And Valid" sap:VirtualizedContainerService.HintSize="451.2,336" sap2010:WorkflowViewState.IdRef="If_1">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -129,16 +121,6 @@
           <Throw DisplayName="Throw Not A Valid Low Product" Exception="[New ArgumentException(&quot;Not a valid low product: Qty &quot; &amp; in_Qty.ToString() &amp; &quot;, ReorderLevel &quot; &amp; in_ReorderLevel.ToString() &amp; &quot;, UnitCost &quot; &amp; in_UnitCost.ToString())]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_1" />
         </Sequence>
       </If.Then>
-      <If.Else>
-        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,24.8" sap2010:WorkflowViewState.IdRef="Sequence_3">
-          <sap:WorkflowViewStateService.ViewState>
-            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-              <x:Boolean x:Key="IsPinned">False</x:Boolean>
-            </scg:Dictionary>
-          </sap:WorkflowViewStateService.ViewState>
-        </Sequence>
-      </If.Else>
     </If>
     <Assign DisplayName="Calculate Order Qty" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="Assign_1">
       <Assign.To>
